@@ -1,86 +1,114 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import {
-  MessageSquare,
-  FileText,
-  Plane,
-  FolderOpen,MapPin ,Tag,
-  Users
+    LayoutDashboard,
+    BookOpen,
+    Ticket,
+    Users,
+    Plane,
+    FileText,
+    Tags,
+    Contact,
 } from "lucide-react";
 
+type UserRole = "ADMIN" | "SUBADMIN" | "USER";
+
+interface SidebarNavProps {
+    role: UserRole;
+}
+
 const navLinks = [
-  {
-    href: "/dashboard/bookings",
-    label: "Bookings",
-    icon: FileText,
-  },
-  {
-    href: "/dashboard/contacts",
-    label: "Contacts",
-    icon: MessageSquare,
-  },
-  {
-    href: "/dashboard/blogs",
-    label: "Manage Blogs",
-    icon: FileText,
-  },
-  {
-  href: "/dashboard/deals",
-  label: "Manage Deals",
-  icon: Tag,
-},
- {
-  href: "/dashboard/group-travel",
-  label: "Manage Group Travel",
-  icon: Users,
-},
-  {
-    href: "/dashboard/flight-destinations",
-    label: "Flight Destinations",
-    icon: MapPin,
-  },
-  {
-    href: "/dashboard/airline",
-    label: "Airline Policies",
-    icon: Plane,
-  },
-  {
-    href: "/dashboard/airline-policy-categories",
-    label: "Policy Categories",
-    icon: FolderOpen,
-  },
+    {
+        name: "Dashboard",
+        href: "/dashboard",
+        icon: LayoutDashboard,
+        roles: ["ADMIN","SUBADMIN"],
+    },
+    {
+        name: "Bookings",
+        href: "/dashboard/bookings",
+        icon: Ticket,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Contacts",
+        href: "/dashboard/contacts",
+        icon: Contact,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Manage Blogs",
+        href: "/dashboard/blogs",
+        icon: BookOpen,
+        roles: ["ADMIN", "SUBADMIN"],
+    },
+    {
+        name: "Manage Deals",
+        href: "/dashboard/deals",
+        icon: Tags,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Manage Group Travel",
+        href: "/dashboard/group-travel",
+        icon: Users,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Flight Destinations",
+        href: "/dashboard/flight-destinations",
+        icon: Plane,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Airline Policies",
+        href: "/dashboard/airline",
+        icon: FileText,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Policy Categories",
+        href: "/dashboard/airline-policy-categories",
+        icon: Tags,
+        roles: ["ADMIN"],
+    },
 ];
-export function SidebarNav() {
-  const pathname = usePathname();
 
-  return (
-    <nav className="flex flex-col space-y-2">
-   {navLinks.map((link) => {
-  const isActive = pathname
-    ? pathname === link.href || pathname.startsWith(`${link.href}/`)
-    : false;
+export function SidebarNav({ role }: SidebarNavProps) {
+    const pathname = usePathname();
+  console.log(role,"check my role")
+    const filteredLinks = navLinks.filter((link) =>
+        link.roles.includes(role)
+    );
 
-  const Icon = link.icon;
+    return (
+        <nav className="space-y-2">
+            {filteredLinks.map((link) => {
+                const Icon = link.icon;
 
-  return (
-    <Link
-      key={link.href}
-      href={link.href}
-      className={cn(
-        "flex items-center gap-3 rounded-md px-3 py-2 text-gray-700 transition-colors dark:text-gray-300",
-        isActive
-          ? "bg-[#FFD8AD] font-medium text-[#FF8C00] dark:bg-gray-800 dark:text-indigo-400"
-          : "hover:bg-[#FFD8AD] hover:text-[#FF8C00] dark:hover:bg-gray-800"
-      )}
-    >
-      <Icon className="h-5 w-5 shrink-0" />
-      <span>{link.label}</span>
-    </Link>
-  );
-})}
-    </nav>
-  );
+                const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/dashboard" &&
+                        pathname?.startsWith(`${link.href}/`));
+
+                return (
+                    <Link
+                        key={link.href}
+                        href={link.href}
+                        className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                            isActive
+                                ? "bg-orange-100 text-[#FF8C00] dark:bg-orange-950"
+                                : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+                        }`}
+                    >
+                        <Icon size={19} />
+                        <span>{link.name}</span>
+                    </Link>
+                );
+            })}
+        </nav>
+    );
 }

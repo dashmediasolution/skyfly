@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-
+import { checkRole } from "@/lib/checkRole";
 type PolicyType = "FLIGHT" | "NAME" | "CANCELLATION" | "BAGGAGE";
 
 type Policy = {
@@ -53,7 +53,7 @@ function toSlug(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-export default function AirlinePoliciesPage() {
+export default async function  AirlinePoliciesPage() {
   const [policies, setPolicies] = useState<Policy[]>([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
@@ -148,7 +148,7 @@ export default function AirlinePoliciesPage() {
 
     return matchesSearch && matchesStatus && matchesType;
   });
-
+ await checkRole(["ADMIN"]);
   return (
     <main className="space-y-6 p-6 md:p-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

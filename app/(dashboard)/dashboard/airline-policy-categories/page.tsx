@@ -10,7 +10,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
+import { checkRole } from "@/lib/checkRole";
 type Category = {
   id: string;
   name: string;
@@ -21,7 +21,7 @@ type Category = {
   policies?: { id: string }[];
 };
 
-export default function AirlinePolicyCategoriesPage() {
+export default async function AirlinePolicyCategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -54,7 +54,7 @@ export default function AirlinePolicyCategoriesPage() {
   useEffect(() => {
     fetchCategories();
   }, [fetchCategories]);
-
+    await checkRole(["ADMIN"]);
   return (
     <main className="space-y-6 p-6 md:p-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

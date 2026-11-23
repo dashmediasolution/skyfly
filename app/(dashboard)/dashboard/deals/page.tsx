@@ -20,7 +20,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
+import { checkRole } from "@/lib/checkRole";
 type Deal = {
   id: string;
   title: string;
@@ -34,7 +34,7 @@ type Deal = {
   createdAt: string;
 };
 
-export default function DealsPage() {
+export default async function DealsPage() {
   const [deals, setDeals] = useState<Deal[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -134,7 +134,7 @@ export default function DealsPage() {
       year: "numeric",
     }).format(new Date(date));
   };
-
+    await checkRole(["ADMIN"]);
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
       <div className="mx-auto max-w-7xl space-y-7">

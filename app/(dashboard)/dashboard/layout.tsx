@@ -1,50 +1,68 @@
 
 import { Plane } from "lucide-react";
+import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth.config";
 import { SidebarFooter } from "../_components/SidebarFooter";
 import { SidebarNav } from "../_components/SidebarNav";
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Dashboard',
-  robots: {
-    index: false,
-    follow: false,
-  },
+    title: "Dashboard",
+    robots: {
+        index: false,
+        follow: false,
+    },
 };
 
-export default function DashboardLayout({
-  children,
+type UserRole = "ADMIN" | "SUBADMIN" | "USER";
+
+type DashboardSession = {
+    user: {
+        id: string;
+        name?: string | null;
+        email?: string | null;
+        role: UserRole;
+    };
+};
+
+export default async function DashboardLayout({
+    children,
 }: {
-  children: React.ReactNode;
+    children: React.ReactNode;
 }) {
-  
-  return (
-    // 2. Add 'flex flex-col' to the aside
-    <div className="flex min-h-screen">
-      <aside className="w-64 bg-white dark:bg-gray-900 border-r dark:border-gray-700 p-4 shadow-md flex flex-col sticky top-0 h-screen ">
-        {/* Top section of sidebar */}
-        <div >
-          <div className="flex items-center gap-2 mb-8 p-2">
-            <Plane className="h-6 w-6 text-[#FF8C00]" />
-            <span className="text-xl font-bold text-gray-900 dark:text-white">
-              SkyFlyWithUs
-            </span>
-          </div>
-          <div className="flex-grow overflow-y-auto pb-4" >  
-           {/* Sidebar Navigation */}
-            <SidebarNav />
-          </div>
-       
+    const session = await getServerSession(authOptions) as DashboardSession | null;
 
+    if (!session?.user) {
+        redirect("/login");
+    }
+
+    const role = session.user.role;
+
+    if (role !== "ADMIN" && role !== "SUBADMIN") {
+        redirect("/");
+    }
+
+    return (
+        <div className="flex min-h-screen">
+            <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r bg-white p-4 shadow-md dark:border-gray-700 dark:bg-gray-900">
+                <div className="mb-8 flex items-center gap-2 p-2">
+                    <Plane className="h-6 w-6 text-[#FF8C00]" />
+                    <span className="text-xl font-bold text-gray-900 dark:text-white">
+                        SkyFlyWithUs
+                    </span>
+                </div>
+
+                <div className="flex-1 overflow-y-auto pb-4">
+                    <SidebarNav role={role} />
+                </div>
+
+                <SidebarFooter />
+            </aside>
+
+            <main className="min-w-0 flex-1 bg-gray-50 p-8 dark:bg-gray-950">
+                {children}
+            </main>
         </div>
-        {/* 3. Add the SidebarFooter here. 'mt-auto' in its own file will push it down. */}
-        <SidebarFooter />
-      </aside>
-
-      {/* Main Content Area */}
-      <div className="flex-1 p-8 bg-gray-50 dark:bg-gray-950">
-        {children}
-      </div>
-    </div>
-  );
+    );
 }

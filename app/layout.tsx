@@ -67,14 +67,14 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/favicon-V2.ico" },
+      { url: "/favicon.ico" },
      ],
-    shortcut: ["/favicon-V2.ico"],
+    shortcut: ["/favicon.ico"],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+          { url: "/favicon.ico", sizes: "180x180" },
     ],
   },
-
+ 
 openGraph: {
   title: "Online Flight Booking, Hotel and Car Rentals | SkyFlyWithUs",
   description:

@@ -16,7 +16,7 @@ import prisma from "@/lib/prisma";
 import { formatDate } from "@/lib/utils";
 import { ContactMessage } from "@prisma/client";
 import { PaginationControls } from "@/components/ui/pagination-controls"; // Import Pagination
-
+import { checkRole } from "@/lib/checkRole";
 // 1. Define the expected return structure for paginated data
 interface PaginatedData {
     data: ContactMessage[];
@@ -82,7 +82,7 @@ export default async function ContactsPage({ searchParams }: ContactsPageProps) 
   
   // Fetch data using the current page and limit
   const { data: messages, metadata } = await getContactMessages(currentPage, limit);
-
+    await checkRole(["ADMIN" ]);
   return (
     <div className="w-full">
       <h1 className="text-4xl font-bold mb-6 text-gray-900 dark:text-white">

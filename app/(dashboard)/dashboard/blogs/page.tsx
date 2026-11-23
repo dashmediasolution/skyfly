@@ -2,7 +2,7 @@ import { BlogTable } from "../../_components/BlogTable"; // BlogTable is still t
 import { BlogForm } from "../../_components/BlogForm"; // BlogForm is now the client component
 import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner"; // We'll assume a Spinner component exists for loading state
-
+import { checkRole } from "@/lib/checkRole";
 // --- Blog Table Loading State ---
 // This is used while the table data is being fetched
 function BlogTableLoading() {
@@ -14,8 +14,8 @@ function BlogTableLoading() {
 }
 
 // --- Main Server Component Page ---
-export default  function ManageBlogsParentPage({ searchParams }: { searchParams: { page?: string } }) {
-
+export default async  function ManageBlogsParentPage({ searchParams }: { searchParams: { page?: string } }) {
+    await checkRole(["ADMIN", "SUBADMIN"]);
   return (
     <div className="w-full space-y-8">
       <h1 className="text-4xl font-bold text-gray-900 dark:text-white">

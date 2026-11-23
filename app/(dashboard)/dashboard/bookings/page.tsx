@@ -10,7 +10,7 @@ import prisma from "@/lib/prisma";
 import { Booking } from "@prisma/client";
 import { formatDate } from "@/lib/utils";
 import { PaginationControls } from "@/components/ui/pagination-controls"; // Import Pagination
-
+import { checkRole } from "@/lib/checkRole";
 // Define the expected return structure
 interface PaginatedData {
     data: Booking[];
@@ -72,7 +72,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   
   // Fetch data using the current page and limit
   const { data: bookings, metadata } = await getBookings(currentPage, limit);
-
+    await checkRole(["ADMIN", "SUBADMIN"]);
   return (
     <div className="w-full">
       <h1 className="text-4xl font-bold mb-6 text-gray-900 dark:text-white">

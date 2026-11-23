@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { toast } from "sonner";
+import { checkRole } from "@/lib/checkRole";
 import {
   Plus,
   Search,
@@ -28,7 +29,7 @@ type Destination = {
   createdAt: string;
 };
 
-export default function FlightDestinationsPage() {
+export default async function FlightDestinationsPage() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -123,7 +124,7 @@ export default function FlightDestinationsPage() {
       setDeletingId(null);
     }
   }
-
+    await checkRole(["ADMIN"]);
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
       <div className="mx-auto max-w-7xl space-y-6">
