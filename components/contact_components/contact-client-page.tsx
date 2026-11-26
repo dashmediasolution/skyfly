@@ -75,10 +75,10 @@ export default function ContactPageClient() {
           
           {/* Left Side: Contact Info */}
           <div className="max-w-lg space-y-3 lg:pt-10">
-            <h3 className="text-primary text-lg font-bold uppercase tracking-wider">Contact Us</h3>
-            <p className="text-black dark:text-white text-4xl font-bold sm:text-5xl leading-tight">
+            <h1 className="text-primary text-lg font-bold uppercase tracking-wider">Contact Us</h1>
+            <h2 className="text-black dark:text-white text-4xl font-bold sm:text-5xl leading-tight">
               Let us know how <br /> we can help
-            </p>
+            </h2>
             <p className="text-gray-600 text-lg dark:text-gray-300 mt-4 leading-relaxed">
               If you have any queries about bookings, cancellations, or just want to say hello, 
               fill out the form and our team will get back to you shortly.

@@ -14,7 +14,7 @@ const quickLinks = [
   { name: "Car Rental", href: "/car-rental" },
   { name: "Hotel", href: "/hotels" },
   { name: "Deals", href: "/deals" },
-    { name: "Sitemap", href: "/sitemap" },
+  { name: "Sitemap", href: "/sitemap" },
 ];
 
 const usefulLinks = [
@@ -178,11 +178,10 @@ export function Footer() {
         {/* Disclaimer */}
         <div className="mt-8 border-t border-white/60 pt-3">
           <p className="text-xs leading-5 text-white/90 sm:text-sm sm:leading-6">
-            Disclaimer: The information provided on this website is for
-            general informational purposes only. Flight policies,
-            cancellation fees, change fees, and other airline rules may
-            vary by airline and ticket type. Please confirm the applicable
-            terms directly with your airline before making travel decisions.
+            Disclaimer: All the information that you find on skyflywithus.com are for general informational purpose.
+            The details on airline rules and airfares that you find are based on the updated data that we have received. This might tend to amend with time, but we try keep every single detail updated as per the latest data.
+            We are also not responsible for any damage or loss you lose your data while you visit or use our website.
+            You can also link other websites when on our platform. But, we have no control over their content and nature. And if there is any inclusion, it does not really mean a recommendation or endorsement of any kind.
           </p>
         </div>
       </div>

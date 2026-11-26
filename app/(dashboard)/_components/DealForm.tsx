@@ -177,7 +177,7 @@ const handleImageUpload = async (
 
   // FAQ handlers
   const addFAQ = () => {
-    setFaqs((prev) => [...prev, { ...initialFAQ }]);
+    setFaqs((prev) => [{ ...initialFAQ } , ...prev ]);
   };
 
   const updateFAQ = (

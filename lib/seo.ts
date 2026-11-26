@@ -195,22 +195,24 @@ export const siteMetadata = {
         ],
     },
 
-    contact: {
-        path: "/contact-us",
-        title: "Contact SkyFlyWithUs | Travel Booking Support",
-        description:
-            "Contact SkyFlyWithUs for assistance with flight bookings, hotels, car rentals and other travel-related questions. Find the right support for your needs.",
-        keywords: [
-            "contact SkyFlyWithUs",
-            "SkyFlyWithUs contact",
-            "travel booking support",
-            "flight booking assistance",
-            "hotel reservation support",
-            "car rental assistance",
-            "travel customer service",
-            "travel help",
-        ],
-    },
+contact: {
+    path: "/contact-us",
+    title: "Contact SkyFlyWithUs | Travel Support & Booking Assistance",
+    description:
+        "Contact SkyFlyWithUs at 1-855-509-3791 for flight booking assistance, hotel reservations, car rentals and travel support. Our team is here to help with your travel needs.",
+    keywords: [
+        "contact SkyFlyWithUs",
+        "SkyFlyWithUs phone number",
+        "SkyFlyWithUs contact number",
+        "1-855-509-3791",
+        "travel booking support",
+        "flight booking assistance",
+        "hotel reservation support",
+        "car rental assistance",
+        "travel customer service",
+        "travel support phone number",
+    ],
+},
 
     publicSitemap: {
         path: "/sitemap",

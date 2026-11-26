@@ -189,8 +189,9 @@ async function uploadImage(
 
     function addFAQ() {
         update("faqs", [
-            ...form.faqs,
             { id: createId(), question: "", answer: "" },
+            ...form.faqs,
+            
         ]);
     }
 

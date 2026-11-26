@@ -30,9 +30,9 @@ export default function PolicyFaqEditor({ faqs, onChange }: Props) {
     );
   }
 
-  function addFaq() {
-    onChange([...faqs, { question: "", answer: "" }]);
-  }
+function addFaq() {
+  onChange([{ question: "", answer: "" }, ...faqs]);
+}
 
   function removeFaq(index: number) {
     onChange(faqs.filter((_, i) => i !== index));

@@ -319,11 +319,12 @@ export function BlogForm() {
     setValue(
       "faqs",
       [
-        ...faqs,
-        {
+          {
           question: "",
           answer: "",
         },
+        ...faqs
+      
       ],
       {
         shouldDirty: true,
