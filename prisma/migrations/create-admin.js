@@ -17,11 +17,13 @@ async function main() {
         update: {
             name: "Admin",
             password: hashedPassword,
+            role: "ADMIN",
         },
         create: {
             name: "Admin",
             email,
             password: hashedPassword,
+            role: "ADMIN",
         },
     });
 

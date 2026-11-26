@@ -136,13 +136,9 @@ export default async function RootLayout({
           }}
         />
 
-        <Script
-          src="https://emrldtp.cc/NTExMDMz.js?t=511033"
-          strategy="afterInteractive"
-        />
       </head>
       {/* Use the font here */}
-      <body>
+      <body suppressHydrationWarning>
         {/* SessionProvider and Toaster wrap EVERYTHING */}
         <SessionProvider session={session}>
           {children} {/* <-- This will be your (main) or (dashboard) layout */}

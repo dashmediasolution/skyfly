@@ -15,17 +15,23 @@ import {
 } from "lucide-react";
 
 type UserRole = "ADMIN" | "SUBADMIN" | "USER";
+type DashboardRole = "ADMIN" | "SUBADMIN";
 
 interface SidebarNavProps {
     role: UserRole;
 }
 
-const navLinks = [
+const navLinks: {
+    name: string;
+    href: string;
+    icon: React.ElementType;
+    roles: DashboardRole[];
+}[] = [
     {
         name: "Dashboard",
         href: "/dashboard",
         icon: LayoutDashboard,
-        roles: ["ADMIN","SUBADMIN"],
+        roles: ["ADMIN", "SUBADMIN"],
     },
     {
         name: "Bookings",
@@ -79,9 +85,9 @@ const navLinks = [
 
 export function SidebarNav({ role }: SidebarNavProps) {
     const pathname = usePathname();
-  console.log(role,"check my role")
-    const filteredLinks = navLinks.filter((link) =>
-        link.roles.includes(role)
+
+    const filteredLinks = navLinks.filter(
+        (link) => role !== "USER" && link.roles.includes(role)
     );
 
     return (

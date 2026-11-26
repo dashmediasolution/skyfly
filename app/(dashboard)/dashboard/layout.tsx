@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     },
 };
 
-type UserRole = "ADMIN" | "SUBADMIN" | "USER";
+export type UserRole = "ADMIN" | "SUBADMIN" | "USER";
 
 type DashboardSession = {
     user: {
@@ -37,9 +37,9 @@ export default async function DashboardLayout({
         redirect("/login");
     }
 
-    const role = session.user.role;
+    const { role, name, email } = session.user;
 
-    if (role !== "ADMIN" && role !== "SUBADMIN") {
+    if (role === "USER") {
         redirect("/");
     }
 
@@ -57,7 +57,7 @@ export default async function DashboardLayout({
                     <SidebarNav role={role} />
                 </div>
 
-                <SidebarFooter />
+                <SidebarFooter name={name} email={email} />
             </aside>
 
             <main className="min-w-0 flex-1 bg-gray-50 p-8 dark:bg-gray-950">

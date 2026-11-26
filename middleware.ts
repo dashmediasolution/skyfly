@@ -1,32 +1,56 @@
+
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
 export default withAuth(
-  // `withAuth` augments your Request with user's token.
-  function middleware(req) {
-    // This function runs IF the user is authenticated.
-    // We can add extra logic here if needed.
-    // For now, we just let it pass through.
-    return NextResponse.next();
-  },
-  {
-    // This configures the middleware's behavior
-    callbacks: {
-      authorized: ({ token }) => {
-        // The token exists if the user is logged in
-        return !!token;
-      },
+    function middleware(req) {
+        const role = req.nextauth.token?.role;
+
+        const pathname = req.nextUrl.pathname;
+
+        console.log("Middleware role:", role);
+        console.log("Middleware path:", pathname);
+
+        if (role === "ADMIN") {
+            return NextResponse.next();
+        }
+
+        if (role === "SUBADMIN") {
+            const allowedPaths = [
+                "/dashboard",
+                "/dashboard/bookings",
+                "/dashboard/blogs",
+            ];
+
+            const allowed = allowedPaths.some((path) => {
+                if (path === "/dashboard") {
+                    return pathname === "/dashboard";
+                }
+
+                return pathname === path || pathname.startsWith(path + "/");
+            });
+
+            if (allowed) {
+                return NextResponse.next();
+            }
+
+            return NextResponse.redirect(
+                new URL("/dashboard/blogs", req.url)
+            );
+        }
+
+        return NextResponse.redirect(new URL("/", req.url));
     },
-    pages: {
-      signIn: "/login", // Redirect to our dashboard login page
-    },
-  }
+    {
+        callbacks: {
+            authorized: ({ token }) => !!token,
+        },
+        pages: {
+            signIn: "/login",
+        },
+    }
 );
 
-// This configures which routes the middleware will run on
 export const config = {
-  // We match all routes that start with /dashboard
-  matcher: [
-    "/dashboard/:path*",
-  ],
+    matcher: ["/dashboard/:path*"],
 };
