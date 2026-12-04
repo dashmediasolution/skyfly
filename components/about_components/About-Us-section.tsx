@@ -60,7 +60,7 @@ export function AboutUsSection() {
         <div className="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-background/80 px-4 py-2 text-sm font-bold text-primary shadow-sm">
             <Sparkles className="h-4 w-4" />
-            ABOUT SKYFLYWITHUS
+          <h1>ABOUT SKYFLYWITHUS</h1> 
           </span>
 
           <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">

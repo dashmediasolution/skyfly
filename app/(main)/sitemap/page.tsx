@@ -6,9 +6,26 @@ import { ArrowUpRight, Link2 } from "lucide-react";
 import prisma from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Sitemap | SkyFlyWithUs",
+  title: "Sitemap | Explore All Pages & Travel Destinations | SkyFlyWithUs",
   description:
-    "Explore SkyFlyWithUs pages, flight destinations, airline policies, group travel pages, and travel deals.",
+    "Explore the SkyFlyWithUs sitemap to find flight destinations, airline policies, travel deals, group travel pages, travel blogs, and important website information.",
+  keywords: [
+    "SkyFlyWithUs sitemap",
+    "website sitemap",
+    "flight destinations",
+    "airline policies",
+    "travel deals",
+    "group travel",
+    "travel blogs",
+    "flight booking pages",
+  ],
+  alternates: {
+    canonical: "https://skyflywithus.com/sitemap",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const quickLinks = [
