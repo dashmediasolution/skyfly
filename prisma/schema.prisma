@@ -14,6 +14,40 @@ enum UserRole {
   ADMIN
   SUBADMIN
 }
+enum ChatConversationStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+type ChatMessage {
+  role      String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model ChatConversation {
+  id        String                  @id @default(auto()) @map("_id") @db.ObjectId
+
+  topic     String
+  status    ChatConversationStatus  @default(IN_PROGRESS)
+
+  name      String?
+  email     String?
+  phone     String?
+
+  messages  ChatMessage[]
+
+  startedAt DateTime                @default(now())
+  completedAt DateTime?
+  updatedAt DateTime                @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@index([topic])
+  @@index([status])
+  @@index([startedAt])
+}
 model User {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String?

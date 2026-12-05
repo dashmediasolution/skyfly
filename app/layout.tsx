@@ -7,7 +7,7 @@ import { Toaster } from "sonner";
 import Script from 'next/script';
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Dialog from '@/components/main_components/MainDialog';
-
+ 
 
 
 export const metadata: Metadata = {
@@ -24,10 +24,8 @@ export const metadata: Metadata = {
     google: "ag0nLen_8F-Yes_X1qwJRCHvc_hNnblzOSXncz2RAW0",
   },
 
-
   authors: [{ name: "skyflywithus.com" }],
   publisher: "skyflywithus.com",
-
   robots: {
     index: true,
     follow: true,
@@ -36,8 +34,6 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-
-
 
   other: {
     pragma: "no-cache",
@@ -64,7 +60,6 @@ export const metadata: Metadata = {
     "business:contact_data:country_name": "United States of America",
 
   },
-
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -142,7 +137,7 @@ export default async function RootLayout({
         {/* SessionProvider and Toaster wrap EVERYTHING */}
         <SessionProvider session={session}>
           {children} {/* <-- This will be your (main) or (dashboard) layout */}
-          <Dialog/>
+           <Dialog/>
           <Toaster />
         </SessionProvider>
         <GoogleAnalytics gaId="G-XJF89G4WG3" />

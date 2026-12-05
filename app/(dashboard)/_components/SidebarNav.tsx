@@ -12,6 +12,7 @@ import {
     FileText,
     Tags,
     Contact,
+    MessageSquare
 } from "lucide-react";
 
 type UserRole = "ADMIN" | "SUBADMIN" | "USER";
@@ -79,6 +80,12 @@ const navLinks: {
         name: "Policy Categories",
         href: "/dashboard/airline-policy-categories",
         icon: Tags,
+        roles: ["ADMIN"],
+    },
+    {
+        name: "Chat Conversations",
+        href: "/dashboard/chat-conversations",
+        icon: MessageSquare,
         roles: ["ADMIN"],
     },
 ];
