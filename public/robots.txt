@@ -6,7 +6,7 @@ Disallow: /api/
 Disallow: /admin/ 
 Disallow: /dashboard/
 Disallow: /private/
-Disallow: /_next/static/chunks/
+ 
 
 # Sitemap location
 Sitemap: https://skyflywithus.com/sitemap.xml

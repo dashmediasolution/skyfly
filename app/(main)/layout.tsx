@@ -1,8 +1,6 @@
-import { PreFooterBanner } from '@/components/home_components/PreFooterBanner';
-import { Footer } from '@/components/main_components/Footer';
-import SiteHeader from '@/components/main_components/SiteHeader';
-import Navbar from '@/components/homePage/Navbar';
-import FlightSupportChatbot from '@/components/FlightSupportChatbot';
+ import { Footer } from '@/components/main_components/Footer';
+ import Navbar from '@/components/homePage/Navbar';
+// import FlightSupportChatbot from '@/components/FlightSupportChatbot';
 export default function MainLayout({
   children,
 }: {
@@ -13,7 +11,7 @@ export default function MainLayout({
       <Navbar /> 
       <main className="flex-grow ">
         {children}
-         <FlightSupportChatbot />
+         {/* <FlightSupportChatbot /> */}
       </main>
        <Footer />
     </div>
