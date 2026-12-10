@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
     },
   },
 
@@ -52,7 +53,6 @@ export const metadata: Metadata = {
     "geo.placename": "Panama City",
     "geo.position": "30.181372;-85.697392",
     ICBM: "30.181372, -85.697392",
-    "og:type": "business.business",
     "business:contact_data:street_address": "1803 Hickory Avenue",
     "business:contact_data:locality": "Panama City",
     "business:contact_data:region": "Florida",

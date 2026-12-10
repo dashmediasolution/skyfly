@@ -49,7 +49,7 @@ function getDealDescription(deal: {
   excerpt: string | null;
   content: string | null;
 }) {
-  const description = deal.excerpt?.trim() || deal.content || "";
+  const description = deal.content ||  deal.excerpt?.trim() || "";
 
   return description;
 }

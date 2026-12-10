@@ -23,8 +23,7 @@ type Message = {
 type FlowStep = {
     question: string;
     placeholder: string;
-    options?: string[];
-    inputType?: "text" | "email" | "tel";
+    inputType: "text" | "email" | "tel";
 };
 
 type SupportTopic = {
@@ -34,232 +33,79 @@ type SupportTopic = {
     steps: FlowStep[];
 };
 
-const supportTopics: SupportTopic[] = [
-    {
-        title: "Exclusive Flight Deals",
-        description: "Find flights at great prices",
-        icon: "✈️",
-        steps: [
-            {
-                question: "Where would you like to fly from and to?",
-                placeholder: "Example: New York to London",
-            },
-            {
-                question: "When are you planning to travel?",
-                placeholder: "Your departure and return dates",
-            },
-            {
-                question: "How many passengers will be travelling?",
-                placeholder: "Example: 2 adults, 1 child",
-            },
-            {
-                question: "What is your approximate budget per person?",
-                placeholder: "Enter your budget",
-            },
-            {
-                question: "Which cabin class would you prefer?",
-                placeholder: "Choose your cabin class",
-                options: [
-                    "Economy",
-                    "Premium Economy",
-                    "Business",
-                    "First Class",
-                ],
-            },
-        ],
-    },
-    {
-        title: "Flight Change - Rescheduling",
-        description: "Modify your existing flight",
-        icon: "📅",
-        steps: [
-            {
-                question: "Please provide your booking reference (PNR).",
-                placeholder: "Enter your booking reference",
-            },
-            {
-                question: "What is your preferred new travel date?",
-                placeholder: "Enter your preferred date",
-            },
-            {
-                question: "Would you like to change your flight time as well?",
-                placeholder: "Choose an option",
-                options: ["Yes", "No", "Flexible"],
-            },
-        ],
-    },
-    {
-        title: "Name Correction",
-        description: "Get help correcting passenger details",
-        icon: "👤",
-        steps: [
-            {
-                question: "Please provide your booking reference (PNR).",
-                placeholder: "Enter your booking reference",
-            },
-            {
-                question:
-                    "What is the passenger's name currently shown on the ticket?",
-                placeholder: "Current passenger name",
-            },
-            {
-                question: "What should the corrected name be?",
-                placeholder: "Correct passenger name",
-            },
-            {
-                question: "What type of correction do you need?",
-                placeholder: "Choose an option",
-                options: [
-                    "Spelling correction",
-                    "Complete name change",
-                    "Other",
-                ],
-            },
-        ],
-    },
-    {
-        title: "Baggage Allowance",
-        description: "Understand your baggage allowance",
-        icon: "🧳",
-        steps: [
-            {
-                question: "Which airline are you travelling with?",
-                placeholder: "Enter airline name",
-            },
-            {
-                question: "What is your flight route?",
-                placeholder: "Example: New York to London",
-            },
-            {
-                question: "What baggage information do you need?",
-                placeholder: "Choose an option",
-                options: [
-                    "Cabin baggage",
-                    "Checked baggage",
-                    "Extra baggage",
-                    "Special baggage",
-                ],
-            },
-            {
-                question: "Do you already have a booking reference?",
-                placeholder: "Choose an option",
-                options: ["Yes", "No"],
-            },
-        ],
-    },
-    {
-        title: "Flight Cancellation & Refund",
-        description: "Get assistance with cancellations",
-        icon: "↩️",
-        steps: [
-            {
-                question: "Please provide your booking reference (PNR).",
-                placeholder: "Enter your booking reference",
-            },
-            {
-                question: "Why would you like to cancel your flight?",
-                placeholder: "Choose a reason",
-                options: [
-                    "Change in travel plans",
-                    "Medical reasons",
-                    "Flight cancelled by airline",
-                    "Other",
-                ],
-            },
-            {
-                question: "Has your flight already been cancelled?",
-                placeholder: "Choose an option",
-                options: ["Yes", "No"],
-            },
-        ],
-    },
-    {
-        title: "New Booking",
-        description: "Plan and book your next trip",
-        icon: "🛫",
-        steps: [
-            {
-                question: "Where would you like to travel from and to?",
-                placeholder: "Example: New York to Dubai",
-            },
-            {
-                question: "What type of trip would you like?",
-                placeholder: "Choose trip type",
-                options: ["One Way", "Round Trip", "Multi City"],
-            },
-            {
-                question: "When would you like to travel?",
-                placeholder: "Enter your travel dates",
-            },
-            {
-                question: "How many passengers will be travelling?",
-                placeholder: "Example: 2 adults, 1 child",
-            },
-            {
-                question: "Which cabin class would you prefer?",
-                placeholder: "Choose your cabin class",
-                options: [
-                    "Economy",
-                    "Premium Economy",
-                    "Business",
-                    "First Class",
-                ],
-            },
-        ],
-    },
-    {
-        title: "Seat Selection and Upgrades",
-        description: "Choose seats or explore upgrades",
-        icon: "💺",
-        steps: [
-            {
-                question: "Please provide your booking reference (PNR).",
-                placeholder: "Enter your booking reference",
-            },
-            {
-                question: "Which airline are you travelling with?",
-                placeholder: "Enter airline name",
-            },
-            {
-                question: "What would you like assistance with?",
-                placeholder: "Choose an option",
-                options: [
-                    "Window seat",
-                    "Aisle seat",
-                    "Extra legroom",
-                    "Business class upgrade",
-                    "Other",
-                ],
-            },
-            {
-                question: "Do you have a preferred seat number or location?",
-                placeholder: "Enter your preference",
-            },
-        ],
-    },
-];
+const AVATAR = "/favicon.ico";
 
-const contactSteps: FlowStep[] = [
+const getWelcomeMessage = (topic: string) =>
+    `Absolutely! You're in Good Hands. ✈️
+
+Be assured—you'll get full assistance from our ${topic} expert.
+
+Please share a few basic details to receive a call from our team instantly.`;
+
+const commonSteps: FlowStep[] = [
+    {
+        question: "What's your Name?",
+        placeholder: "Enter your full name",
+        inputType: "text",
+    },
     {
         question:
-            "What is your email address? We'll use it to contact you about your enquiry.",
+            "What's your email address? We'll use it to contact you about your enquiry.",
         placeholder: "Enter your email address",
         inputType: "email",
     },
     {
         question:
-            "Lastly, what is your phone number, including country code?",
+            "Lastly, what's your phone number, including country code?",
         placeholder: "Example: +1 202 555 0123",
         inputType: "tel",
     },
 ];
 
-const allSteps = (topic: SupportTopic) => [
-    ...topic.steps,
-    ...contactSteps,
+const supportTopics: SupportTopic[] = [
+    {
+        title: "Exclusive Flight Deals",
+        description: "Find flights at great prices",
+        icon: "✈️",
+        steps: commonSteps,
+    },
+    {
+        title: "Flight Change - Rescheduling",
+        description: "Modify your existing flight",
+        icon: "📅",
+        steps: commonSteps,
+    },
+    {
+        title: "Name Correction",
+        description: "Get help correcting passenger details",
+        icon: "👤",
+        steps: commonSteps,
+    },
+    {
+        title: "Baggage Allowance",
+        description: "Understand your baggage allowance",
+        icon: "🧳",
+        steps: commonSteps,
+    },
+    {
+        title: "Flight Cancellation & Refund",
+        description: "Get assistance with cancellations",
+        icon: "↩️",
+        steps: commonSteps,
+    },
+    {
+        title: "New Booking",
+        description: "Plan and book your next trip",
+        icon: "🛫",
+        steps: commonSteps,
+    },
+    {
+        title: "Seat Selection and Upgrades",
+        description: "Choose seats or explore upgrades",
+        icon: "💺",
+        steps: commonSteps,
+    },
 ];
-
-const AVATAR = "/favicon.ico";
 
 export default function FlightSupportChatbot() {
     const [isOpen, setIsOpen] = useState(false);
@@ -295,7 +141,7 @@ export default function FlightSupportChatbot() {
         null
     );
 
-    const currentSteps = activeTopic ? allSteps(activeTopic) : [];
+    const currentSteps = activeTopic ? activeTopic.steps : [];
     const currentStep = currentSteps[stepIndex];
 
     useEffect(() => {
@@ -306,10 +152,10 @@ export default function FlightSupportChatbot() {
     }, [messages, isOpen, showTopics, stepIndex, isTyping, saveError]);
 
     useEffect(() => {
-        if (isOpen && currentStep && !currentStep.options && !isTyping) {
+        if (isOpen && currentStep && !isTyping && !isSaving) {
             inputRef.current?.focus();
         }
-    }, [isOpen, currentStep, isTyping]);
+    }, [isOpen, currentStep, isTyping, isSaving]);
 
     useEffect(() => {
         return () => {
@@ -348,6 +194,7 @@ export default function FlightSupportChatbot() {
         }, delay);
     };
 
+    // Select support category and display welcome message first.
     const selectTopic = (topic: SupportTopic) => {
         if (isTyping || isSaving) return;
 
@@ -360,9 +207,17 @@ export default function FlightSupportChatbot() {
 
         addMessage("user", topic.title);
 
-        showBotMessage(topic.steps[0].question, 850);
+        // First show the welcome message, then ask for the name.
+        showBotMessage(
+            getWelcomeMessage(topic.title),
+            850,
+            () => {
+                showBotMessage(topic.steps[0].question, 850);
+            }
+        );
     };
 
+    // Save completed enquiry.
     const saveCompleteConversation = async (
         topic: SupportTopic,
         conversationMessages: Message[]
@@ -372,8 +227,9 @@ export default function FlightSupportChatbot() {
             .slice(1)
             .map((message) => message.text);
 
-        const email = userAnswers[userAnswers.length - 2] || "";
-        const phone = userAnswers[userAnswers.length - 1] || "";
+        const name = userAnswers[0] || "";
+        const email = userAnswers[1] || "";
+        const phone = userAnswers[2] || "";
 
         const response = await fetch("/api/chat/conversations", {
             method: "POST",
@@ -382,6 +238,7 @@ export default function FlightSupportChatbot() {
             },
             body: JSON.stringify({
                 topic: topic.title,
+                name,
                 email,
                 phone,
                 messages: conversationMessages.map((message) => ({
@@ -415,6 +272,19 @@ export default function FlightSupportChatbot() {
             return;
         }
 
+        // Name validation.
+        if (
+            currentStep.inputType === "text" &&
+            cleanAnswer.length < 2
+        ) {
+            showBotMessage(
+                "Please enter your full name.",
+                550
+            );
+            return;
+        }
+
+        // Email validation.
         if (
             currentStep.inputType === "email" &&
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanAnswer)
@@ -426,6 +296,7 @@ export default function FlightSupportChatbot() {
             return;
         }
 
+        // Phone validation.
         if (
             currentStep.inputType === "tel" &&
             cleanAnswer.replace(/\D/g, "").length < 7
@@ -438,9 +309,9 @@ export default function FlightSupportChatbot() {
         }
 
         const nextIndex = stepIndex + 1;
-        const steps = allSteps(activeTopic);
+        const steps = activeTopic.steps;
 
-        // Save the complete conversation only after the final answer.
+        // Final answer: save the complete enquiry.
         if (nextIndex >= steps.length) {
             const finalUserMessage: Message = {
                 id: Date.now() + Math.random(),
@@ -476,7 +347,10 @@ export default function FlightSupportChatbot() {
                     }
                 );
             } catch (error) {
-                console.error("Save chatbot conversation error:", error);
+                console.error(
+                    "Save chatbot conversation error:",
+                    error
+                );
 
                 setSaveError(
                     error instanceof Error
@@ -490,8 +364,9 @@ export default function FlightSupportChatbot() {
             return;
         }
 
-        // Continue the normal predefined question flow.
+        // Save answer and ask the next question.
         addMessage("user", cleanAnswer);
+
         setInput("");
         setSaveError("");
         setStepIndex(nextIndex);
@@ -547,6 +422,7 @@ export default function FlightSupportChatbot() {
                 >
                     <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
                         <MessageCircle size={18} />
+
                         <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-primary bg-green-400" />
                     </span>
 
@@ -559,9 +435,11 @@ export default function FlightSupportChatbot() {
             {/* Compact Chat Window */}
             {isOpen && (
                 <div className="fixed bottom-3 right-3 z-[100] flex h-[min(580px,calc(100dvh-24px))] w-[calc(100vw-24px)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:bottom-5 sm:right-5">
+
                     {/* Header */}
                     <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-primary px-4 py-3 text-primary-foreground">
                         <div className="pointer-events-none absolute -right-10 -top-16 h-32 w-32 rounded-full bg-white/10" />
+
                         <div className="pointer-events-none absolute -bottom-16 right-20 h-28 w-28 rounded-full bg-white/10" />
 
                         <div className="relative flex min-w-0 items-center gap-2.5">
@@ -614,6 +492,7 @@ export default function FlightSupportChatbot() {
                     {/* Chat Area */}
                     <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[#F8FAFC]">
                         <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3">
+
                             {/* Secure Assistance Label */}
                             <div className="flex items-center justify-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.14em] text-gray-400">
                                 <ShieldCheck size={11} />
@@ -689,6 +568,7 @@ export default function FlightSupportChatbot() {
                                     <p className="text-[11px] leading-5 text-red-600">
                                         {saveError}
                                     </p>
+
                                     <p className="mt-1 text-[10px] text-red-500">
                                         Please try submitting your answer again.
                                     </p>
@@ -744,33 +624,6 @@ export default function FlightSupportChatbot() {
                                 </div>
                             )}
 
-                            {/* Quick Replies */}
-                            {currentStep?.options &&
-                                !isTyping &&
-                                !isSaving && (
-                                    <div className="ml-9 space-y-2">
-                                        <p className="text-[10px] font-medium text-gray-400">
-                                            Select an option
-                                        </p>
-
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {currentStep.options.map((option) => (
-                                                <button
-                                                    key={option}
-                                                    type="button"
-                                                    onClick={() =>
-                                                        submitAnswer(option)
-                                                    }
-                                                    disabled={isSaving}
-                                                    className="rounded-full border border-primary/30 bg-white px-3 py-2 text-[11px] font-medium text-primary transition hover:border-primary hover:bg-primary/5 active:scale-95 disabled:opacity-50"
-                                                >
-                                                    {option}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-
                             {/* Completion */}
                             {isCompleted && (
                                 <div className="ml-9 space-y-2 rounded-xl border border-green-100 bg-white p-3 shadow-sm">
@@ -817,18 +670,16 @@ export default function FlightSupportChatbot() {
                                         inputMode={
                                             currentStep?.inputType === "tel"
                                                 ? "tel"
-                                                : currentStep?.inputType ===
-                                                  "email"
-                                                ? "email"
-                                                : "text"
+                                                : currentStep?.inputType === "email"
+                                                    ? "email"
+                                                    : "text"
                                         }
                                         autoComplete={
                                             currentStep?.inputType === "email"
                                                 ? "email"
-                                                : currentStep?.inputType ===
-                                                  "tel"
-                                                ? "tel"
-                                                : "off"
+                                                : currentStep?.inputType === "tel"
+                                                    ? "tel"
+                                                    : "name"
                                         }
                                         value={input}
                                         onChange={(e) => {
@@ -848,7 +699,8 @@ export default function FlightSupportChatbot() {
                                         disabled={
                                             !input.trim() ||
                                             isTyping ||
-                                            isSaving
+                                            isSaving ||
+                                            !currentStep
                                         }
                                         aria-label="Send message"
                                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
