@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
+import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 import prisma from "@/lib/prisma";
@@ -11,7 +12,16 @@ import {
   type Article,
 } from "@/components/blog_components/blog-card";
 
-import { PaginationControls } from "@/components/ui/pagination-controls";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+
 import { BlogCategoryNav } from "./blog_components/blog-category-nav";
 
 export const metadata: Metadata = {
@@ -146,6 +156,67 @@ export default async function BlogPage({
     metadata,
   } = await getBlogsPage(currentPage);
 
+  if (currentPage > metadata.totalPages) {
+    notFound();
+  }
+
+  // Generate pagination numbers
+  const getPages = () => {
+    const maxVisiblePages = 10;
+
+    if (metadata.totalPages <= maxVisiblePages) {
+      return Array.from(
+        { length: metadata.totalPages },
+        (_, index) => index + 1
+      );
+    }
+
+    let start = Math.max(1, currentPage - 4);
+
+    let end = Math.min(
+      metadata.totalPages,
+      start + maxVisiblePages - 1
+    );
+
+    if (end === metadata.totalPages) {
+      start = Math.max(
+        1,
+        metadata.totalPages - maxVisiblePages + 1
+      );
+    }
+
+    const pages: (number | string)[] = [];
+
+    if (start > 1) {
+      pages.push(1);
+
+      if (start > 2) {
+        pages.push("left-ellipsis");
+      }
+    }
+
+    for (let page = start; page <= end; page++) {
+      pages.push(page);
+    }
+
+    if (end < metadata.totalPages) {
+      if (end < metadata.totalPages - 1) {
+        pages.push("right-ellipsis");
+      }
+
+      pages.push(metadata.totalPages);
+    }
+
+    return pages;
+  };
+
+  const createPageUrl = (page: number) => {
+    const params = new URLSearchParams();
+    params.set("page", page.toString());
+
+    return `/blog?${params.toString()}`;
+  };
+
   return (
     <main className="min-h-screen bg-white py-6 text-[#17211D]">
       {/* HERO SECTION */}
@@ -158,15 +229,12 @@ export default async function BlogPage({
           backgroundPosition: "center",
         }}
       >
-        {/* Background Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#F5F8F2] via-[#F5F8F2]/95 via-45% to-[#F5F8F2]/10" />
 
-        {/* Decorative Circles */}
         <div className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full border border-[#DCE8D5]/60" />
 
         <div className="pointer-events-none absolute -right-8 -top-20 h-72 w-72 rounded-full border border-[#DCE8D5]/60" />
 
-        {/* Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
@@ -196,7 +264,6 @@ export default async function BlogPage({
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <BlogCategoryNav />
 
-        {/* LATEST ARTICLES */}
         <div
           id="latest-articles"
           className="mb-16 scroll-mt-6"
@@ -216,10 +283,64 @@ export default async function BlogPage({
 
               {metadata.totalPages > 1 && (
                 <div className="mt-8 flex justify-center border-t border-[#E7EDE3] pt-6">
-                  <PaginationControls
-                    currentPage={metadata.currentPage}
-                    totalPages={metadata.totalPages}
-                  />
+                  <Pagination>
+                    <PaginationContent className="flex-wrap gap-1 sm:gap-2">
+                      <PaginationItem>
+                        <PaginationPrevious
+                          href={createPageUrl(Math.max(1, currentPage - 1))}
+                          aria-disabled={currentPage === 1}
+                          tabIndex={currentPage === 1 ? -1 : undefined}
+                          className={
+                            currentPage === 1
+                              ? "pointer-events-none opacity-50"
+                                : "cursor-pointer  border-[#538440]     hover:bg-[#3F6632] hover:text-white"
+
+                          }
+                        />
+                      </PaginationItem>
+
+                      {getPages().map((page) => (
+                        <PaginationItem key={page}>
+                          {typeof page === "string" ? (
+                            <PaginationEllipsis />
+                          ) : (
+                            <PaginationLink
+                              href={createPageUrl(page)}
+                              isActive={currentPage === page}
+                              aria-label={`Go to page ${page}`}
+                              aria-current={
+                                currentPage === page ? "page" : undefined
+                              }
+                              className={
+                                currentPage === page
+                                  ? "border-[#538440] bg-[#538440] text-white hover:bg-[#3F6632] hover:text-white"
+                                  : "cursor-pointer border-[#538440]     hover:bg-[#3F6632] hover:text-white"
+                              }
+                            >
+                              {page}
+                            </PaginationLink>
+                          )}
+                        </PaginationItem>
+                      ))}
+
+                      <PaginationItem>
+                        <PaginationNext
+                          href={createPageUrl(
+                            Math.min(metadata.totalPages, currentPage + 1)
+                          )}
+                          aria-disabled={currentPage === metadata.totalPages}
+                          tabIndex={
+                            currentPage === metadata.totalPages ? -1 : undefined
+                          }
+                          className={
+                            currentPage === metadata.totalPages
+                              ? "pointer-events-none opacity-50"
+                              : "cursor-pointer  border-[#538440]     hover:bg-[#3F6632] hover:text-white"
+                          }
+                        />
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
                 </div>
               )}
             </>
