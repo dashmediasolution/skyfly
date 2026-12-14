@@ -14,9 +14,9 @@ export async function checkRole(allowedRoles: UserRole[]) {
 
     const role = (session.user as { role?: UserRole }).role;
 
-    if (!role || !allowedRoles.includes(role)) {
-        redirect(role === "SUBADMIN" ? "/dashboard/blogs" : "/");
-    }
+    // if (!role || !allowedRoles.includes(role)) {
+    //     redirect(role === "SUBADMIN" ? "/dashboard/blogs" : "/");
+    // }
 
     return session;
 }

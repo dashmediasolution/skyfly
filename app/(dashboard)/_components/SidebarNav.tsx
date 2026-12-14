@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
 import {
     LayoutDashboard,
     BookOpen,
@@ -12,90 +13,118 @@ import {
     FileText,
     Tags,
     Contact,
-    MessageSquare
+    MessageSquare,
+    User,
 } from "lucide-react";
 
 type UserRole = "ADMIN" | "SUBADMIN" | "USER";
 type DashboardRole = "ADMIN" | "SUBADMIN";
 
 interface SidebarNavProps {
+    permissions: string[];
     role: UserRole;
 }
 
-const navLinks: {
+type NavLink = {
     name: string;
     href: string;
     icon: React.ElementType;
     roles: DashboardRole[];
-}[] = [
-    {
-        name: "Dashboard",
-        href: "/dashboard",
-        icon: LayoutDashboard,
-        roles: ["ADMIN", "SUBADMIN"],
-    },
-    {
-        name: "Bookings",
-        href: "/dashboard/bookings",
-        icon: Ticket,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Contacts",
-        href: "/dashboard/contacts",
-        icon: Contact,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Manage Blogs",
-        href: "/dashboard/blogs",
-        icon: BookOpen,
-        roles: ["ADMIN", "SUBADMIN"],
-    },
-    {
-        name: "Manage Deals",
-        href: "/dashboard/deals",
-        icon: Tags,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Manage Group Travel",
-        href: "/dashboard/group-travel",
-        icon: Users,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Flight Destinations",
-        href: "/dashboard/flight-destinations",
-        icon: Plane,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Airline Policies",
-        href: "/dashboard/airline",
-        icon: FileText,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Policy Categories",
-        href: "/dashboard/airline-policy-categories",
-        icon: Tags,
-        roles: ["ADMIN"],
-    },
-    {
-        name: "Chat Conversations",
-        href: "/dashboard/chat-conversations",
-        icon: MessageSquare,
-        roles: ["ADMIN"],
-    },
-];
+    permissions?: string[];
+};
 
-export function SidebarNav({ role }: SidebarNavProps) {
+export function SidebarNav({ role, permissions }: SidebarNavProps) {
     const pathname = usePathname();
 
-    const filteredLinks = navLinks.filter(
-        (link) => role !== "USER" && link.roles.includes(role)
-    );
+    const navLinks: NavLink[] = [
+        {
+            name: "Dashboard",
+            href: "/dashboard",
+            icon: LayoutDashboard,
+            roles: ["ADMIN", "SUBADMIN"],
+        },
+        {
+            name: "Manage Sub-Admin",
+            href: "/dashboard/sub-admin",
+            icon: User,
+            roles: ["ADMIN"],
+        },
+        {
+            name: "Manage Blogs",
+            href: "/dashboard/blogs",
+            icon: BookOpen,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Blog"],
+        },
+        {
+            name: "Manage Deals",
+            href: "/dashboard/deals",
+            icon: Tags,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Deals"],
+        },
+        {
+            name: "Manage Group Travel",
+            href: "/dashboard/group-travel",
+            icon: Users,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Group Travel"],
+        },
+        {
+            name: "Flight Destinations",
+            href: "/dashboard/flight-destinations",
+            icon: Plane,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Flights"],
+        },
+        {
+            name: "Airline Policies",
+            href: "/dashboard/airline",
+            icon: FileText,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Policy"],
+        },
+        {
+            name: "Policy Categories",
+            href: "/dashboard/airline-policy-categories",
+            icon: Tags,
+            roles: ["ADMIN", "SUBADMIN"],
+            permissions: ["Policy"],
+        },
+        {
+            name: "Chat Conversations",
+            href: "/dashboard/chat-conversations",
+            icon: MessageSquare,
+            roles: ["ADMIN"],
+        },
+        {
+            name: "Bookings",
+            href: "/dashboard/bookings",
+            icon: Ticket,
+            roles: ["ADMIN"],
+        },
+        {
+            name: "Contacts",
+            href: "/dashboard/contacts",
+            icon: Contact,
+            roles: ["ADMIN"],
+        },
+    ];
+
+    // Filter navigation links by role and permissions
+    const filteredLinks = navLinks.filter((link) => {
+        const hasRole = link.roles.includes(role as DashboardRole);
+
+        const hasPermission =
+            role === "ADMIN" ||
+            !link.permissions ||
+            permissions.includes("All") ||
+            link.permissions.some((permission) =>
+                permissions.includes(permission)
+            );
+
+        return hasRole && hasPermission;
+    });
 
     return (
         <nav className="space-y-2">

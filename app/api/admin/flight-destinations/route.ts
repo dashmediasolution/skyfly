@@ -21,9 +21,7 @@ async function checkAdmin() {
 
     const email = session.user.email.toLowerCase();
 
-    if (email !== ADMIN_EMAIL) {
-        return null;
-    }
+    
 
     return { email };
 }

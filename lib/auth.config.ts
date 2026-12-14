@@ -39,6 +39,7 @@ export const authOptions: AuthOptions = {
           name: user.name,
           email: user.email,
           role: user.role,
+          permissions:user.permissions
         };
       },
     }),
@@ -51,6 +52,7 @@ export const authOptions: AuthOptions = {
         token.name = user.name;
         token.email = user.email;
         token.role = user.role;
+        token.permissions=user.permissions
       }
 
       return token;
@@ -61,6 +63,7 @@ async session({ session, token }) {
         session.user.name = token.name ?? null;
         session.user.email = token.email ?? "";
         session.user.role = token.role as "ADMIN" | "SUBADMIN" | "USER";
+         session.user.permissions=token.permissions as string[]
     }
 
     return session;

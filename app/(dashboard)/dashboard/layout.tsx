@@ -22,6 +22,7 @@ type DashboardSession = {
         id: string;
         name?: string | null;
         email?: string | null;
+        permissions:string[]
         role: UserRole;
     };
 };
@@ -37,7 +38,7 @@ export default async function DashboardLayout({
         redirect("/login");
     }
 
-    const { role, name, email } = session.user;
+    const { role, name, email ,permissions } = session.user;
 
     if (role === "USER") {
         redirect("/");
@@ -54,7 +55,7 @@ export default async function DashboardLayout({
                 </div>
 
                 <div className="flex-1 overflow-y-auto pb-4">
-                    <SidebarNav role={role} />
+                    <SidebarNav role={role} permissions={permissions} />
                 </div>
 
                 <SidebarFooter name={name} email={email} />
