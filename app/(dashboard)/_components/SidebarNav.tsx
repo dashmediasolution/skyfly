@@ -42,6 +42,13 @@ export function SidebarNav({ role, permissions }: SidebarNavProps) {
             href: "/dashboard",
             icon: LayoutDashboard,
             roles: ["ADMIN", "SUBADMIN"],
+
+        },
+        {
+            name: "Bookings",
+            href: "/dashboard/bookings",
+            icon: Ticket,
+            roles: ["ADMIN"],
         },
         {
             name: "Manage Sub-Admin",
@@ -54,7 +61,7 @@ export function SidebarNav({ role, permissions }: SidebarNavProps) {
             href: "/dashboard/blogs",
             icon: BookOpen,
             roles: ["ADMIN", "SUBADMIN"],
-            permissions: ["Blog"],
+            permissions: ["Blogs"],
         },
         {
             name: "Manage Deals",
@@ -82,14 +89,14 @@ export function SidebarNav({ role, permissions }: SidebarNavProps) {
             href: "/dashboard/airline",
             icon: FileText,
             roles: ["ADMIN", "SUBADMIN"],
-            permissions: ["Policy"],
+            permissions: ["Airline Policy"],
         },
         {
             name: "Policy Categories",
             href: "/dashboard/airline-policy-categories",
             icon: Tags,
             roles: ["ADMIN", "SUBADMIN"],
-            permissions: ["Policy"],
+            permissions: ["Airline Policy"],
         },
         {
             name: "Chat Conversations",
@@ -97,12 +104,7 @@ export function SidebarNav({ role, permissions }: SidebarNavProps) {
             icon: MessageSquare,
             roles: ["ADMIN"],
         },
-        {
-            name: "Bookings",
-            href: "/dashboard/bookings",
-            icon: Ticket,
-            roles: ["ADMIN"],
-        },
+
         {
             name: "Contacts",
             href: "/dashboard/contacts",
@@ -140,11 +142,10 @@ export function SidebarNav({ role, permissions }: SidebarNavProps) {
                     <Link
                         key={link.href}
                         href={link.href}
-                        className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                            isActive
+                        className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive
                                 ? "bg-orange-100 text-[#FF8C00] dark:bg-orange-950"
                                 : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
-                        }`}
+                            }`}
                     >
                         <Icon size={19} />
                         <span>{link.name}</span>

@@ -500,35 +500,26 @@ export default function SubAdmin() {
             </div>
 
             {/* Edit Dialog */}
-            <Dialog
-                open={editOpen}
-                onOpenChange={(open) => {
-                    setEditOpen(open)
-                    if (!open) setValues(null)
-                }}
-            >
-                <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2">
-                            <Pencil className="h-4 w-4 text-[#005049]" />
-                            Edit Sub Admin
-                        </DialogTitle>
-                    </DialogHeader>
+        <Dialog open={editOpen} onOpenChange={setEditOpen}>
+    <DialogContent className="max-w-3xl">
+        <DialogHeader>
+            <DialogTitle>Edit Sub Admin</DialogTitle>
+        </DialogHeader>
 
-                    {editLoading ? (
-                        <div className="flex items-center justify-center gap-2 py-12 text-sm text-slate-500">
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                            Loading Sub Admin...
-                        </div>
-                    ) : values ? (
-                        <SubAdminForm
-                            key={values.id}
-                            defaultValues={values}
-                            onSubmit={onSubmit}
-                        />
-                    ) : null}
-                </DialogContent>
-            </Dialog>
+        {editLoading || !values ? (
+            <div className="flex h-40 items-center justify-center gap-2 text-sm text-slate-500">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Loading sub-admin details...
+            </div>
+        ) : (
+            <SubAdminForm
+                key={values.id}
+                defaultValues={values}
+                onSubmit={onSubmit}
+            />
+        )}
+    </DialogContent>
+</Dialog>
         </div>
     )
 }

@@ -1,19 +1,24 @@
-
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
 const allow = [
     { key: "Deals", value: "/dashboard/deals" },
     { key: "Flights", value: "/dashboard/flight-destinations" },
-    { key: "Blogs", value: "/dashboard/group-travel" },
-    { key: "Group Travel", value: "/dashboard/blogs" },
-     { key: "Airline Policy", value: "/dashboard/airline" },
- ];
+    { key: "Group Travel", value: "/dashboard/group-travel" },
+    { key: "Blogs", value: "/dashboard/blogs" },
+    { key: "Airline Policy", value: "/dashboard/airline" },
+];
+
+function normalizeKey(val: string) {
+    return val.trim().toLowerCase().replace(/s$/, "");
+}
 
 export default withAuth(
     function middleware(req) {
         const role = req.nextauth.token?.role;
-        const permissions = req.nextauth.token?.permissions as string[] || [];
+        const rawPermissions = Array.isArray(req.nextauth.token?.permissions)
+            ? (req.nextauth.token.permissions as string[])
+            : [];
         const pathname = req.nextUrl.pathname;
 
         if (role === "ADMIN") {
@@ -21,25 +26,29 @@ export default withAuth(
         }
 
         if (role === "SUBADMIN") {
-
-            // Allow dashboard home page
-            if (pathname === "/login" || pathname === "/dashboard/bookings" || pathname === "/dashboard") {
+            if (
+                pathname === "/login" ||
+                pathname === "/dashboard/bookings" ||
+                pathname === "/dashboard"
+            ) {
                 return NextResponse.next();
             }
 
-            const result = allow
-                .filter((item) => permissions.includes(item.key))
-                .map((item) => item.value);
-
-            console.log(result, "my result");
-            console.log(pathname, "pathname")
-            const matchedUrls = result.filter(
-                (url) =>
-                    pathname === url ||
-                    pathname.startsWith(`${url}/`)
+            const normalizedUserPerms = new Set(
+                rawPermissions
+                    .filter((p): p is string => typeof p === "string")
+                    .map(normalizeKey)
             );
-            console.log(matchedUrls, "matched URL")
-            if (matchedUrls.length > 0) {
+
+            const result = allow
+                .filter((item) => normalizedUserPerms.has(normalizeKey(item.key)))
+                .map((item) => item.value);
+            console.log(result,"result")
+            const hasAccess = result.some(
+                (url) => pathname === url || pathname.startsWith(`${url}/`)
+            );
+            console.log(hasAccess , "access++")
+            if (hasAccess) {
                 return NextResponse.next();
             }
         }

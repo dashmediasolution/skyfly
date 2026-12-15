@@ -1,32 +1,24 @@
+"use client"
 
-'use client'
-
-import { useEffect } from "react"
 import {
     useForm,
     Controller,
     type SubmitHandler,
 } from "react-hook-form"
-
+import { Badge } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
+import { Checkbox } from "@/components/ui/checkbox"
 
 import {
     Field,
     FieldLabel,
     FieldContent,
 } from "@/components/ui/field"
-
 import {
-    Combobox,
-    ComboboxContent,
-    ComboboxEmpty,
-    ComboboxInput,
-    ComboboxItem,
-    ComboboxList,
-    ComboboxChips,
-    ComboboxChip,
+  
+    useComboboxAnchor,
 } from "@/components/ui/combobox"
 
 export type SubAdminFormValues = {
@@ -42,18 +34,35 @@ type Props = {
     onSubmit: SubmitHandler<SubAdminFormValues>
 }
 
-const permissions = [
-    "Blog",
+const PERMISSIONS = [
+    "Blogs",
     "Deals",
     "Group Travel",
     "Flights",
     "Airline Policy",
 ]
 
+function normalizePermissions(raw?: string[]): string[] {
+    if (!Array.isArray(raw)) return []
+    return Array.from(
+        new Set(
+            raw
+                .map((val) => {
+                    if (typeof val !== "string") return undefined
+                    const cleaned = val.trim().toLowerCase().replace(/[_-]+/g, " ")
+                    const permission = cleaned === "airline policy" ? "policy" : cleaned
+                    return PERMISSIONS.find((p) => p.toLowerCase() === permission)
+                })
+                .filter((v): v is string => Boolean(v))
+        )
+    )
+}
+
 export default function SubAdminForm({
     defaultValues,
     onSubmit,
 }: Props) {
+    const anchor = useComboboxAnchor()
 
     const {
         control,
@@ -61,24 +70,21 @@ export default function SubAdminForm({
         formState: { isSubmitting },
     } = useForm<SubAdminFormValues>({
         defaultValues: {
-            ...defaultValues,
+            id: defaultValues.id,
+            name: defaultValues.name ?? "",
+            email: defaultValues.email ?? "",
             password: "",
-            permissions: defaultValues.permissions ?? [],
+            permissions: normalizePermissions(defaultValues.permissions),
         },
-    });
-
+    })
 
     return (
-        <div className="w-full max-w-3xl mx-auto">
+        <div className="mx-auto w-full max-w-3xl">
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-
                 <div className="border-b border-gray-100 px-6 py-5">
                     <h2 className="text-xl font-semibold text-gray-900">
-                        {defaultValues.id
-                            ? "Edit Sub Admin"
-                            : "Create Sub Admin"}
+                        {defaultValues.id ? "Edit Sub Admin" : "Create Sub Admin"}
                     </h2>
-
                     <p className="mt-1 text-sm text-gray-500">
                         {defaultValues.id
                             ? "Update sub-admin details and permissions."
@@ -90,7 +96,6 @@ export default function SubAdminForm({
                     className="space-y-6 p-6"
                     onSubmit={handleSubmit(onSubmit)}
                 >
-
                     {/* Name */}
                     <Controller
                         name="name"
@@ -100,7 +105,6 @@ export default function SubAdminForm({
                                 <FieldLabel htmlFor="subadmin-name">
                                     Full Name
                                 </FieldLabel>
-
                                 <FieldContent>
                                     <Input
                                         id="subadmin-name"
@@ -122,7 +126,6 @@ export default function SubAdminForm({
                                 <FieldLabel htmlFor="subadmin-email">
                                     Email Address
                                 </FieldLabel>
-
                                 <FieldContent>
                                     <Input
                                         id="subadmin-email"
@@ -145,7 +148,6 @@ export default function SubAdminForm({
                                 <FieldLabel htmlFor="subadmin-password">
                                     Password
                                 </FieldLabel>
-
                                 <FieldContent>
                                     <Input
                                         id="subadmin-password"
@@ -164,45 +166,84 @@ export default function SubAdminForm({
                         )}
                     />
 
+                    {/* Permissions */}
                     <Controller
                         name="permissions"
                         control={control}
-                        render={({ field }) => (
-                            <Field className="gap-2">
-                                <FieldLabel>Permissions</FieldLabel>
+                        render={({ field }) => {
+                            const selected = Array.isArray(field.value) ? field.value : []
 
-                                <FieldContent>
-                                    <Combobox
-                                        items={permissions}
-                                        multiple
-                                        value={field.value ?? []}
-                                        onValueChange={field.onChange}
-                                    >
-                                        <ComboboxChips className="min-h-11 rounded-lg border-gray-300">
-                                            <ComboboxInput placeholder="Select permissions..." />
+                            const togglePermission = (permission: string, checked: boolean) => {
+                                const next = checked
+                                    ? Array.from(new Set([...selected, permission]))
+                                    : selected.filter((item) => item !== permission)
 
-                                            {(field.value ?? []).map((item) => (
-                                                <ComboboxChip key={item}>
-                                                    {item}
-                                                </ComboboxChip>
-                                            ))}
-                                        </ComboboxChips>
+                                field.onChange(next)
+                                field.onBlur()
+                            }
 
-                                        <ComboboxContent>
-                                            <ComboboxEmpty>No permissions found.</ComboboxEmpty>
+                            return (
+                                <Field className="gap-2">
+                                    <div className="flex items-center justify-between">
+                                        <FieldLabel>Permissions</FieldLabel>
+                                        {selected.length > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    field.onChange([])
+                                                    field.onBlur()
+                                                }}
+                                                className="text-xs font-medium text-slate-500 hover:text-slate-800"
+                                            >
+                                                Clear all ({selected.length})
+                                            </button>
+                                        )}
+                                    </div>
 
-                                            <ComboboxList>
-                                                {(item) => (
-                                                    <ComboboxItem key={item} value={item}>
+                                    <FieldContent className="space-y-3">
+                                        <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-gray-200 p-3.5 sm:grid-cols-2">
+                                            {PERMISSIONS.map((permission) => {
+                                                const isChecked = selected.includes(permission)
+                                                const checkboxId = `permission-${permission.toLowerCase().replace(/\s+/g, "-")}`
+
+                                                return (
+                                                    <label
+                                                        key={permission}
+                                                        htmlFor={checkboxId}
+                                                        className={`flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2 text-sm transition-colors ${isChecked
+                                                                ? "border-[#005049]/40 bg-[#005049]/5 font-medium text-slate-900"
+                                                                : "border-transparent hover:bg-slate-50 text-slate-700"
+                                                            }`}
+                                                    >
+                                                        <Checkbox
+                                                            id={checkboxId}
+                                                            checked={isChecked}
+                                                            onCheckedChange={(checked) =>
+                                                                togglePermission(permission, checked === true)
+                                                            }
+                                                        />
+                                                        <span>{permission}</span>
+                                                    </label>
+                                                )
+                                            })}
+                                        </div>
+
+                                        {selected.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {selected.map((item) => (
+                                                    <Badge
+                                                        key={item}
+                                                         className="rounded-md bg-[#005049]/10 text-[#005049]"
+                                                    >
                                                         {item}
-                                                    </ComboboxItem>
-                                                )}
-                                            </ComboboxList>
-                                        </ComboboxContent>
-                                    </Combobox>
-                                </FieldContent>
-                            </Field>
-                        )}
+                                                    </Badge>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </FieldContent>
+                                </Field>
+                            )
+                        }}
                     />
                     {/* Submit */}
                     <div className="flex justify-end border-t border-gray-100 pt-4">
@@ -223,7 +264,6 @@ export default function SubAdminForm({
                             )}
                         </Button>
                     </div>
-
                 </form>
             </div>
         </div>
