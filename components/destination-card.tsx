@@ -34,13 +34,14 @@ export default function DestinationCard({
         className="block"
       >
         <div className="relative h-44 overflow-hidden">
-          <Image
-            src={image}
-            alt={`${name}, ${country}`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+  <Image
+    src={image}
+    alt={`${name}, ${country}`}
+    fill
+    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+    unoptimized
+    className="object-cover transition-transform duration-500 group-hover:scale-105"
+/>
 
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-900/5 to-slate-950/20" />
 
