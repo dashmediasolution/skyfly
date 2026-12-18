@@ -19,7 +19,7 @@ export default function Home() {
    
         
       <HeroSection
-        image="/images/HeroBanner.webp"
+        image="/images/WEBSITE-BANNER-2.webp"
         alt="Explore destinations around the world"
       />
       <FlightSearch />

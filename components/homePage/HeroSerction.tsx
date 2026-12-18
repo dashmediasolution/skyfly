@@ -59,7 +59,7 @@ export default function HeroSection({
               </span>
             </p>
 
-            <p className="mt-[1.2%] whitespace-nowrap text-[clamp(6px,1.5vw,20px)] tracking-wide text-[#686d6d]">
+            <p className="mt-[1.2%] whitespace-nowrap text-[clamp(6px,1.5vw,20px)] tracking-wide text-white">
               Book Your Flights Now & Travel the World.
             </p>
 
