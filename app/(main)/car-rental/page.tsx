@@ -136,7 +136,7 @@ const cars = [
 const destinations = [
     {
         name: "Paris",
-        image: "/images/destinations/paris.webp",
+        image: "/images/destinations/paris.png",
     },
     {
         name: "Singapore",

@@ -213,11 +213,11 @@ export default function DealsBookingPage() {
                         </div>
 
                         {/* Dynamic deals */}
+
                         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:gap-6">
 
                             {loadingDeals ? (
 
-                                /* Loading skeleton */
                                 Array.from({ length: 3 }).map((_, index) => (
                                     <div
                                         key={index}
@@ -235,56 +235,56 @@ export default function DealsBookingPage() {
 
                             ) : deals.length > 0 ? (
 
-                                /* Real deals from MongoDB */
                                 deals.map((deal) => (
                                     <Link
                                         key={deal.id}
                                         href={`/deals/${deal.slug}`}
                                         className="group block overflow-hidden border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#538440]/50 hover:shadow-lg"
                                     >
-                                        <div className="relative aspect-[16/9] overflow-hidden">
+                                        {/* Full Image */}
+                                        <div className="relative flex  items-center justify-center overflow-hidden bg-gray-50  ">
 
                                             {deal.featuredImage ? (
                                                 <Image
                                                     src={deal.featuredImage}
                                                     alt={deal.title}
-                                                    fill
+                                                    width={1200}
+                                                    height={800}
                                                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    className="h-auto max-h-[280px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                                                 />
                                             ) : (
-                                                <div className="flex h-full items-center justify-center bg-[#EAF2E6]">
+                                                <div className="flex min-h-[210px] w-full items-center justify-center bg-[#EAF2E6]">
                                                     <Gift className="size-12 text-[#538440]" />
                                                 </div>
                                             )}
 
-                                            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 text-[10px] font-bold text-[#538440] shadow-sm">
-                                                <Tag size={13} />
-                                                {deal.dealType || "Travel Deal"}
-                                            </span>
+                                          
                                         </div>
 
-                                        <div className="border-l-4 border-[#538440] px-4 py-4">
-                                            <h3 className="text-base font-bold text-gray-800 transition-colors group-hover:text-[#538440] sm:text-lg">
+                                        {/* Deal Content */}
+                                        <div className="  px-4 py-4">
+
+                                            <h3 className="text-base font-bold text-gray-800 transition-colors group-hover:text-[#538440] sm:text-lg md:text-[17px]">
                                                 {deal.title}
                                             </h3>
 
-                                            <p className="mt-2 text-sm leading-6 text-gray-600">
+                                            <p className="mt-1 text-sm   text-gray-600">
                                                 {deal.excerpt ||
                                                     "Explore this exclusive travel offer."}
                                             </p>
 
-                                            <span className="mt-4 inline-flex items-center text-sm font-bold text-[#538440]">
+                                            <span className="mt-1 inline-flex items-center text-sm font-bold text-[#538440]">
                                                 Explore Offer
                                                 <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
                                             </span>
+
                                         </div>
                                     </Link>
                                 ))
 
                             ) : (
 
-                                /* Empty state */
                                 <div className="col-span-full py-10 text-center">
                                     <Gift className="mx-auto size-10 text-[#538440]" />
 
@@ -296,9 +296,11 @@ export default function DealsBookingPage() {
                                         New travel offers will be available soon.
                                     </p>
                                 </div>
+
                             )}
 
                         </div>
+
                     </div>
                 </div>
             </section>

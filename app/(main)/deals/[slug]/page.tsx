@@ -49,7 +49,7 @@ function getDealDescription(deal: {
   excerpt: string | null;
   content: string | null;
 }) {
-  const description = deal.content ||  deal.excerpt?.trim() || "";
+  const description = deal.content || deal.excerpt?.trim() || "";
 
   return description;
 }
@@ -284,39 +284,36 @@ export default async function DealDetailPage({
   return (
     <main className="min-h-screen bg-white">
       {/* Hero Banner */}
-      <section className="relative isolate flex min-h-[310px] w-full items-center overflow-hidden sm:min-h-[360px] lg:min-h-[430px]">
-        <Image
-          src={`${deal?.featuredImage}`}
-          alt={`${deal?.title}`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F4F8F0]/95 via-[#F4F8F0]/55 to-transparent" />
-
-        <div className="relative mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#DCEFD2] px-3 py-1.5 text-xs font-bold tracking-wide text-[#315F2A]">
-              TRAVEL DEALS
-            </span>
-
-            <h1 className="mt-4 text-xl font-extrabold leading-tight tracking-tight text-[#123C32] sm:text-5xl lg:text-4xl">
-              {deal?.title}
+      {/* Hero Banner */}
+      <section className="relative isolate flex min-h-[310px] w-full items-center overflow-hidden bg-gray-100 sm:min-h-[360px] lg:min-h-[430px]">
+        {deal?.featuredImage ? (
+          <Image
+            src={deal.featuredImage}
+            alt={deal.title || "Travel deal"}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-r from-[#123C32] to-[#538440]">
+            <h1 className="px-5 text-center text-2xl font-bold text-white sm:text-4xl">
+              {deal?.title || "Explore Travel Deals"}
             </h1>
-
-
-
           </div>
-        </div>
+        )} 
       </section>
+
 
       {/* Main Content and Sidebar */}
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 pb-12 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10 lg:px-12 lg:pt-12">
         {/* Main Information */}
         <div className="min-w-0 space-y-7">
           {/* Introduction */}
+          <h1 className="mt-4 text-xl font-extrabold leading-tight tracking-tight text-[#123C32] sm:text-5xl lg:text-4xl">
+            {deal?.title}
+          </h1>
           <section className="flex items-start gap-3 sm:gap-4">
 
 
@@ -326,7 +323,7 @@ export default async function DealDetailPage({
 
               <div
                 className="
-    deal-content
+    blog-content
     w-full
     min-w-0
     text-base
